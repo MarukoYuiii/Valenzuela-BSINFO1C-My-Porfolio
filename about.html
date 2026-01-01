@@ -1,0 +1,186 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIANWOMPWOMP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <div class="window">
+        <div class="window-bar">
+            <span>Dashboard</span>
+            <a href="index.html" style="text-decoration: none; color: white; font-size: 20px;"
+                title="Back to Profile">⌂</a>
+        </div>
+
+        <div class="window-content">
+            <div class="intro">
+                <img src="image/GIANFACE.png" alt="Profile Image" class="profile-img">
+            </div>
+            <h1>Hi! I'm <span>Maru</span></h1>
+            Coder, Gamer, and Musician
+
+            <div class="nav-icons">
+                <div onclick="openWindow('AboutWindow')" title="About Me">👤 About</div>
+                <div onclick="openWindow('SkillsWindow')" title="My Skills">🛠 Skills</div>
+                <div onclick="openWindow('AchievementsWindow')" title="My Achievements">🏆 Achievements</div>
+                <div onclick="openWindow('ProjectsWindow')" title="My Projects">🚀 Projects</div>
+                <div onclick="openWindow('ContactWindow')" title="Contact Me">✉️ Contact</div>
+                <div onclick="openWindow('GalleryWindow')" title="Photo Gallery">📷 Gallery</div>
+            </div>
+        </div>
+    </div>
+
+    <!--ABOUT POPUP YEAAAAAAA-->
+    <div class="window popupdol" id="AboutWindow" style="display:none;">
+        <div class="window-bar">
+            About
+            <button onclick="closeWindow('AboutWindow')">✕</button>
+        </div>
+
+        <div class="window-content">
+            <h2>About Me</h2>
+            <p>My full name is Gian Marco B. Valenzuela, 18 years old. I live in Nagcarlan Laguna. My hobbies are
+                gaming, playing guitar and sometimes learning coding when im bored.</p>
+        </div>
+    </div>
+
+    <div class="window popupdol" id="SkillsWindow" style="display:none;">
+        <div class="window-bar">
+            Skills
+            <button onclick="closeWindow('SkillsWindow')">✕</button>
+        </div>
+
+        <div class="skills-content">
+            <h2>My Skills</h2>
+            <ul class="skills">
+                <li>🌐 HTML & CSS</li>
+                <li>👾 C# Development</li>
+                <li>🐍 Python Coding</li>
+                <li>🎸 Guitar Playing</li>
+                <li>🎨 Graphic Design</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="window popupdol" id="AchievementsWindow" style="display:none;">
+        <div class="window-bar">
+            Achievements
+            <button onclick="closeWindow('AchievementsWindow')">✕</button>
+        </div>
+
+        <div class="achievement-content">
+            <h2>Achievements</h2>
+            <ul class="achievements">
+                <li>📜 Python Certificate</li>
+                <li>💻 C# Basics Mastery</li>
+                <li>🎓 NCII Certificate</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="window popupdol" id="ProjectsWindow" style="display:none;">
+        <div class="window-bar">
+            Projects
+            <button onclick="closeWindow('ProjectsWindow')">✕</button>
+        </div>
+
+        <div class="projects-content">
+            <div class="projects"></div>
+            <h2>Projects</h2>
+            <p class="project-items">
+                <span>📱 TikTok Live</span>
+                <span>🎵 Music Production</span>
+                <span>🎨 Graphic Design</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="window popupdol" id="ContactWindow" style="display:none;">
+        <div class="window-bar">
+            Contact
+            <button onclick="closeWindow('ContactWindow')">✕</button>
+        </div>
+
+        <div class="Contact-info">
+            <form action="" class="contact-form">
+                <div class="contact-content">
+                    <h2>Contact Me</h2>
+                    <input type="text" placeholder="Your Name" autocomplete="on" autocomplete="off">
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="window popupdol" id="GalleryWindow" style="display:none;">
+        <div class="window-bar">
+            Gallery
+            <button onclick="closeWindow('GalleryWindow')">✕</button>
+        </div>
+        <div class="Gallery-content">
+            <h2>Gallery</h2>
+            <div class="Gallery-items">
+                <img src="image/cat.jpg" onclick="openImage(this.src)" alt="cat Image" class="cat-img">
+                <img src="image/samuraigirl.jpg" onclick="openImage(this.src)" alt="samuraigirl Image"
+                    class="samuraigirl-img">
+                <img src="image/whitegirl.jpg" onclick="openImage(this.src)" alt="whitegirl Image"
+                    class="whitegirl-img">
+            </div>
+        </div>
+    </div>
+
+    <div class="window popupdol" id="ImageWindow" style="display:none;">
+        <div class="window-bar">
+            View Image
+            <button onclick="closeWindow('ImageWindow'); openWindow('GalleryWindow')">✕</button>
+        </div>
+        <div class="image-popup-content" style="text-align: center; padding: 20px;">
+            <img id="popupImage" src="" style="max-width: 100%; max-height: 80vh;">
+        </div>
+    </div>
+
+
+
+    <script>
+        function openWindow(id) {
+
+            const popups = document.querySelectorAll('.popupdol');
+            popups.forEach(popupdol => {
+                popupdol.style.display = "none";
+            });
+
+
+
+            document.getElementById(id).style.display = "block";
+        }
+
+        function closeWindow(id) {
+            document.getElementById(id).style.display = "none";
+        }
+    </script>
+    <script>
+        function openImage(src) {
+
+            document.querySelectorAll('.popupdol').forEach(p => {
+                p.style.display = "none";
+            });
+
+
+            document.getElementById("popupImage").src = src;
+
+
+            document.getElementById("ImageWindow").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
